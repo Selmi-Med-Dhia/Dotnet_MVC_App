@@ -1,0 +1,26 @@
+[
+  {
+    "Id": 1,
+    "Name": "Interstellar",
+    "ImageFile": "interstellar.jpg",
+    "DateAjoutMovie": "2025-05-10T09:00:00",
+    "GenreId": 7,
+    "Stock": 12
+  },
+  {
+    "Id": 2,
+    "Name": "Parasite",
+    "ImageFile": "parasite.jpg",
+    "DateAjoutMovie": "2025-06-15T11:30:00",
+    "GenreId": 3,
+    "Stock": 7
+  },
+  {
+    "Id": 3,
+    "Name": "Spirited Away",
+    "ImageFile": "spiritedaway.jpg",
+    "DateAjoutMovie": "2025-07-20T15:45:00",
+    "GenreId": 10,
+    "Stock": 5
+  }
+]

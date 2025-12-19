@@ -1,0 +1,97 @@
+@model MyFirstApp.ViewModels.MovieVM
+
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<div class="container mt-4">
+    <h1>Edit Movie</h1>
+    <hr />
+
+    @* Display validation errors *@
+    <partial name="_ValidationErrors" />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                
+                <input type="hidden" asp-for="movie.Id" />
+                <input type="hidden" asp-for="movie.ImageFile" />
+                
+                <div class="form-group mb-3">
+                    <label asp-for="movie.Name" class="control-label fw-bold">Movie Name</label>
+                    <input asp-for="movie.Name" class="form-control" />
+                    <span asp-validation-for="movie.Name" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label asp-for="movie.DateAjoutMovie" class="control-label fw-bold">Date Added</label>
+                    <input asp-for="movie.DateAjoutMovie" type="datetime-local" class="form-control" />
+                    <span asp-validation-for="movie.DateAjoutMovie" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label asp-for="movie.GenreId" class="control-label fw-bold">Genre</label>
+                    <select asp-for="movie.GenreId" class="form-control">
+                        <option value="">-- Select a genre --</option>
+                        @foreach (var genre in ViewBag.Genres)
+                        {
+                            <option value="@genre.Id">@genre.Name</option>
+                        }
+                    </select>
+                    <span asp-validation-for="movie.GenreId" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label asp-for="movie.Stock" class="control-label fw-bold">Stock</label>
+                    <input asp-for="movie.Stock" type="number" class="form-control" min="0" />
+                    <span asp-validation-for="movie.Stock" class="text-danger"></span>
+                </div>
+                
+                <div class="form-group mb-3">
+                    <label class="control-label fw-bold">Current Photo</label>
+                    @if (!string.IsNullOrEmpty(Model.movie.ImageFile))
+                    {
+                        <div class="mb-2">
+                            <img src="~/images/@Model.movie.ImageFile" alt="@Model.movie.Name" style="max-width: 200px; max-height: 200px;" class="img-thumbnail" />
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No photo</p>
+                    }
+                </div>
+                
+                <div class="form-group mb-4">
+                    <label asp-for="photo" class="control-label fw-bold">New Photo (optional)</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <input asp-for="photo" type="file" class="form-control" accept="image/*" id="photoInput" style="display: none;" />
+                        <button type="button" class="btn btn-secondary" onclick="document.getElementById('photoInput').click()">
+                            Choose new photo
+                        </button>
+                        <span id="fileName" class="text-muted">no file selected</span>
+                    </div>
+                    <small class="text-muted">Leave empty to keep current photo</small>
+                </div>
+                
+                <div class="form-group">
+                    <input type="submit" value="Save" class="btn btn-primary" />
+                    <a asp-action="Index" class="btn btn-secondary">Back to list</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Display the selected file name
+        document.getElementById('photoInput').addEventListener('change', function(e) {
+            var fileName = e.target.files.length > 0 ? e.target.files[0].name : 'no file selected';
+            document.getElementById('fileName').textContent = fileName;
+        });
+    </script>
+}

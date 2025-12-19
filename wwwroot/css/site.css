@@ -1,0 +1,108 @@
+html {
+  font-size: 16px;
+  background: #181a1b;
+  color: #e0e0e0;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #e0e0e0;
+  background: #181a1b;
+}
+
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: #23272b;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  padding: 2rem;
+}
+
+header.bg-primary {
+  background: linear-gradient(90deg, #23272b 60%, #343a40 100%);
+}
+
+footer.bg-dark {
+  background: #22223b;
+  color: #fff;
+}
+
+h1, h2, h3 {
+  color: #90cdf4;
+}
+
+a {
+  color: #63b3ed;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: #4299e1;
+}
+
+.btn-primary {
+  background: #4299e1;
+  border: none;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #3182ce;
+}
+
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+  background: #23272b;
+  color: #e0e0e0;
+}
+
+.table th {
+  background: #343a40;
+  color: #90cdf4;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #202225;
+}
+
+.form-control, .form-select {
+  background: #181a1b;
+  color: #e0e0e0;
+  border: 1px solid #343a40;
+}
+
+.form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 0.2rem #4299e1;
+  border-color: #4299e1;
+  background: #23272b;
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: #23272b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343a40;
+  border-radius: 4px;
+}
